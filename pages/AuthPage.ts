@@ -18,4 +18,14 @@ export class AuthPage {
       '[data-test="forgot-password-link"]',
     );
   }
+
+  async goToLoginPage() {
+    await this.page.goto("/auth/login");
+  }
+  async loginIn(emailData: string, passwordData: string) {
+    await this.page.goto("/auth/login");
+    await this.email.fill(emailData);
+    await this.password.fill(passwordData);
+    await this.btnSubmit.click();
+  }
 }

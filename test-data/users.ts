@@ -1,0 +1,32 @@
+export type RegisterUser = {
+  firstName: string;
+  lastName: string;
+  birthDate: string;
+  country: string;
+  postalCode: string;
+  houseNumber: string;
+  street: string;
+  city: string;
+  state: string;
+  phone: string;
+  email: string;
+  password: string;
+};
+
+export function buildUser(overrides: Partial<RegisterUser> = {}): RegisterUser {
+  return {
+    firstName: "Test",
+    lastName: "User",
+    birthDate: "1995-05-20",
+    country: "DE",
+    postalCode: "10115",
+    houseNumber: "1",
+    street: "Teststrasse",
+    city: "Berlin",
+    state: "Berlin",
+    phone: "491511234567",
+    email: `user-${Date.now()}@example.com`,
+    password: "Ab1@xyzq",
+    ...overrides,
+  };
+}
