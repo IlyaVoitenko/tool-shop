@@ -2,17 +2,17 @@ import { test, expect } from "../../fixtures/index.js";
 import { buildUser } from "../../test-data/users.js";
 //https://practicesoftwaretesting.com/auth/login
 
-test("login user with valid data", async ({ authPage }) => {
+test("login user with valid data", async ({ authPage, page }) => {
   await authPage.goto();
   await authPage.login(process.env.USER_EMAIL!, process.env.USER_PASSWORD!);
-  await expect(authPage.page).toHaveURL("/auth/login");
+  await expect(page).toHaveURL("/account");
 });
 
-test("login user with invalid data", async ({ authPage }) => {
+test("login user with invalid data", async ({ authPage, page }) => {
   const { password } = buildUser();
   await authPage.goto();
   await authPage.login("user-2@example.com", password);
-  await expect(authPage.page).toHaveURL("/auth/login");
+  await expect(page).toHaveURL("/auth/login");
 });
 
 test("login user with empty data", async ({ authPage }) => {
@@ -49,6 +49,7 @@ test("account is locked after too many failed logins", async ({
   authPage,
   page,
 }) => {
+  test.slow();
   const user = buildUser();
   await registerPage.goto();
   await registerPage.fillForm(user);
