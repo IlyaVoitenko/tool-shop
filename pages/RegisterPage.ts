@@ -18,6 +18,7 @@ export class RegisterPage {
   readonly password: Locator;
   readonly btnShowPassword: Locator;
   readonly registerSubmitBtn: Locator;
+  readonly passwordError: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -38,6 +39,7 @@ export class RegisterPage {
       .filter({ has: this.password });
     this.btnShowPassword = this.passwordContainer.getByRole("button");
     this.registerSubmitBtn = page.getByTestId("register-submit");
+    this.passwordError = page.getByTestId("password-error");
   }
 
   async goto() {
