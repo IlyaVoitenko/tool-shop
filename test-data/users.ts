@@ -18,7 +18,7 @@ export function buildUser(overrides: Partial<RegisterUser> = {}): RegisterUser {
     firstName: "Test",
     lastName: "User",
     birthDate: "1995-05-20",
-    country: "DE",
+    country: "Germany",
     postalCode: "10115",
     houseNumber: "1",
     street: "Teststrasse",

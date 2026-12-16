@@ -7,22 +7,22 @@ export class AuthPage {
   readonly btnSubmit: Locator;
   readonly registerLink: Locator;
   readonly forgotPasswordLink: Locator;
+  readonly loginError: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.email = page.locator("#email");
-    this.password = page.locator("#password");
-    this.btnSubmit = page.locator(".btnSubmit");
-    this.registerLink = page.locator('[data-test="register-link"]');
-    this.forgotPasswordLink = page.locator(
-      '[data-test="forgot-password-link"]',
-    );
+    this.email = page.getByTestId("email");
+    this.password = page.getByTestId("password");
+    this.btnSubmit = page.getByTestId("login-submit");
+    this.registerLink = page.getByTestId("register-link");
+    this.forgotPasswordLink = page.getByTestId("forgot-password-link");
+    this.loginError = page.getByTestId("login-error");
   }
 
-  async goToLoginPage() {
+  async goto() {
     await this.page.goto("/auth/login");
   }
-  async loginIn(emailData: string, passwordData: string) {
+  async login(emailData: string, passwordData: string) {
     await this.page.goto("/auth/login");
     await this.email.fill(emailData);
     await this.password.fill(passwordData);

@@ -11,7 +11,8 @@
     "report": "playwright show-report",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "codegen": "playwright codegen --test-id-attribute=data-test "
   },
   "keywords": [],
   "license": "ISC",

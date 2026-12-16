@@ -46,7 +46,7 @@ for (const { password, rule, message } of invalidPasswords) {
 test("fill form of registration", async ({ registerPage }) => {
   await registerPage.goto();
   const dataForm = buildUser();
-  await registerPage.fillForm(dataForm);
+  await registerPage.fillForm({ ...dataForm });
   await registerPage.submit();
   await expect(registerPage.page).toHaveURL("/auth/login");
 });
