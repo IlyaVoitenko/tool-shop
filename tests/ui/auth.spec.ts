@@ -49,7 +49,6 @@ test("account is locked after too many failed logins", async ({
   authPage,
   page,
 }) => {
-  test.slow();
   const user = buildUser();
   await registerPage.goto();
   await registerPage.fillForm(user);

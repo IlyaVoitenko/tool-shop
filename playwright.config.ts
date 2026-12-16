@@ -4,6 +4,12 @@ import path from "path";
 
 dotenv.config({ path: path.resolve(import.meta.dirname, ".env") });
 
+for (const name of ["USER_EMAIL", "USER_PASSWORD"]) {
+  if (!process.env[name]) {
+    throw new Error(`Missing environment variable: ${name}`);
+  }
+}
+
 const UI_BASE_URL =
   process.env.UI_BASE_URL ?? "https://practicesoftwaretesting.com";
 const API_BASE_URL =
