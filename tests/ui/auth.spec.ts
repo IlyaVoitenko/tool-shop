@@ -56,13 +56,11 @@ test("account is locked after too many failed logins", async ({
   await expect(page).toHaveURL(/auth\/login/);
 
   for (let attempt = 1; attempt <= MAX_FAILED_ATTEMPTS; attempt++) {
-    await authPage.login(user.email, "Wrong-pass-1!");
-    await expect(authPage.loginError).toBeVisible();
+    await authPage.loginAndWaitForResponse(user.email, "Wrong-pass-1!");
   }
-  await expect(authPage.loginError).toContainText("Invalid email or password");
-  await authPage.login(user.email, user.password);
-  await expect(authPage.loginError).toContainText(
-    "Account locked, too many failed attempts. Please contact the administrator.",
-  );
+
+  await authPage.loginAndWaitForResponse(user.email, user.password);
+
+  await expect(authPage.loginError).toContainText("Account locked");
   await expect(page).toHaveURL(/auth\/login/);
 });

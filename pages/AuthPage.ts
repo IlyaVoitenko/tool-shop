@@ -27,4 +27,13 @@ export class AuthPage {
     await this.password.fill(passwordData);
     await this.btnSubmit.click();
   }
+  async loginAndWaitForResponse(email: string, password: string) {
+    const responsePromise = this.page.waitForResponse(
+      (res) =>
+        res.url().includes("/users/login") && res.request().method() === "POST",
+    );
+    await this.login(email, password);
+
+    return responsePromise;
+  }
 }

@@ -1,3 +1,5 @@
+import { randomUUID } from "crypto";
+
 export type RegisterUser = {
   firstName: string;
   lastName: string;
@@ -25,7 +27,7 @@ export function buildUser(overrides: Partial<RegisterUser> = {}): RegisterUser {
     city: "Berlin",
     state: "Berlin",
     phone: "491511234567",
-    email: `user-${Date.now()}@example.com`,
+    email: `user-${randomUUID()}@example.com`,
     password: "Ab1@xyzq",
     ...overrides,
   };
