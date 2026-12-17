@@ -22,6 +22,13 @@ jobs:
         env:
           USER_EMAIL: ${{ vars.USER_EMAIL }}
           USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+      - name: Print page snapshot of failed tests
+        if: failure()
+        run: |
+          for f in test-results/*/error-context.md; do
+            echo "=== $f"
+            grep -v -- '- option' "$f" | head -120
+          done
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
