@@ -49,6 +49,11 @@ test("account is locked after too many failed logins", async ({
   authPage,
   page,
 }) => {
+  test.skip(
+    !!process.env.CI,
+    "Cloudflare bot verification blocks the login page after registration on GitHub-hosted runners",
+  );
+
   const user = buildUser();
   await registerPage.goto();
   await registerPage.fillForm(user);
