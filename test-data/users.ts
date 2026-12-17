@@ -1,4 +1,4 @@
-import { randomUUID } from "crypto";
+import { randomUUID } from "node:crypto";
 
 export type RegisterUser = {
   firstName: string;
@@ -32,3 +32,7 @@ export function buildUser(overrides: Partial<RegisterUser> = {}): RegisterUser {
     ...overrides,
   };
 }
+export const userLoginData = {
+  email: process.env.USER_EMAIL!,
+  password: process.env.USER_PASSWORD!,
+};

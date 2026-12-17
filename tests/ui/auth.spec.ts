@@ -1,6 +1,5 @@
 import { test, expect } from "../../fixtures/index.js";
 import { buildUser } from "../../test-data/users.js";
-//https://practicesoftwaretesting.com/auth/login
 
 test("login user with valid data", async ({ authPage, page }) => {
   await authPage.goto();
@@ -49,6 +48,7 @@ test("account is locked after too many failed logins", async ({
   authPage,
   page,
 }) => {
+  // eslint-disable-next-line  playwright/no-skipped-test -- skipped only on CI, see README
   test.skip(
     !!process.env.CI,
     "Cloudflare bot verification blocks the login page after registration on GitHub-hosted runners",
